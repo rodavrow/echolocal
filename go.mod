@@ -11,7 +11,7 @@ require (
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
 	github.com/ygelfand/go-esphome-device v0.0.22
-	github.com/ygelfand/libcountertop v0.1.1-0.20261127134327-c2c20de4fb24
+	github.com/ygelfand/libcountertop v0.1.1-0.20261129041410-6d51cf87b4b9
 	github.com/zserge/microwakeword v0.0.0-20260330234603-bfaf3840114e
 )
 
@@ -139,4 +139,4 @@ require (
 	rsc.io/qr v0.2.0 // indirect
 )
 
-replace github.com/ygelfand/libcountertop => github.com/rodavrow/libcountertop v0.0.0-20261127191321-20f56da9c58d
+replace github.com/ygelfand/libcountertop => github.com/rodavrow/libcountertop v0.0.0-20261129150505-17deac5277ab
