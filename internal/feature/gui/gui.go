@@ -68,7 +68,7 @@ func init() {
 }
 
 var Get = sync.OnceValue(func() *screens.App {
-	look := widgets.NewUI(config.ScreenSection)
+	look := featureshell.UI()
 	o := screens.Options{
 		Name:       "echolocal",
 		UISize:     component.Board().UISize,
@@ -183,6 +183,7 @@ var Get = sync.OnceValue(func() *screens.App {
 		extendSync,
 		extendTV,
 		extendVoiceMatch,
+		extendWebApp,
 		extendYouTube,
 	} {
 		extend(look, &o, self)
