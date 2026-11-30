@@ -7,6 +7,7 @@ package webapp
 import (
 	"sync"
 
+	esphome "github.com/ygelfand/go-esphome-device"
 	"github.com/ygelfand/libcountertop/pkg/display/webapp"
 	sharedcomponent "github.com/ygelfand/libcountertop/pkg/runtime/component"
 
@@ -30,8 +31,16 @@ var get = sync.OnceValue(func() *webapp.App {
 
 func Get() *webapp.App { return get() }
 
-// componentWebApp publishes the web app's settings to Home Assistant at start.
+// componentWebApp gives Home Assistant the web app's settings as entities and publishes their
+// values at start. The registry lists only the entities of components that implement Entities.
 type componentWebApp struct{ *webapp.App }
+
+var (
+	_ sharedcomponent.Entities                = componentWebApp{}
+	_ sharedcomponent.Restorer[config.Config] = componentWebApp{}
+)
+
+func (c componentWebApp) Entities() []esphome.Entity { return c.App.Settings().Entities() }
 
 func (c componentWebApp) Restore(cfg config.Config) { c.App.Restore(cfg.WebApp) }
 
