@@ -182,6 +182,7 @@ var Get = sync.OnceValue(func() *screens.App {
 		extendShopping,
 		extendSync,
 		extendTV,
+		extendTwitch,
 		extendVoiceMatch,
 		extendWebApp,
 		extendYouTube,

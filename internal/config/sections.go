@@ -51,6 +51,7 @@ var (
 	PlexSection            = sections.Plex
 	WebAppSection          = sections.WebApp
 	JellyfinSection        = sections.Jellyfin
+	TwitchSection          = sections.Twitch
 
 	LiftSection = storage.Bind(
 		func() *storage.Store[Config] { return store().Store },

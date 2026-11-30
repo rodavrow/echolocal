@@ -8,6 +8,7 @@ import (
 	sharedrecipes "github.com/ygelfand/libcountertop/pkg/display/recipes"
 	sharedsettings "github.com/ygelfand/libcountertop/pkg/display/settings"
 	sharedshell "github.com/ygelfand/libcountertop/pkg/display/shell"
+	"github.com/ygelfand/libcountertop/pkg/display/twitchapp"
 	"github.com/ygelfand/libcountertop/pkg/say"
 
 	"github.com/ygelfand/echolocal/internal/config"
@@ -20,6 +21,8 @@ import (
 	"github.com/ygelfand/echolocal/internal/feature/recipes"
 	"github.com/ygelfand/echolocal/internal/feature/sendspin"
 	"github.com/ygelfand/echolocal/internal/feature/shell"
+	"github.com/ygelfand/echolocal/internal/feature/twitch"
+	"github.com/ygelfand/echolocal/internal/feature/webapp"
 )
 
 func featuresPage() *sharedshell.Page {
@@ -52,10 +55,20 @@ func featuresPage() *sharedshell.Page {
 				},
 			},
 			{
+				Key: "features.twitch",
+				Page: func() sharedshell.View {
+					return twitchapp.SettingsPage(twitch.Get(), shell.Get())
+				},
+			},
+			{
 				Key: "features.jellyfin",
 				Page: func() sharedshell.View {
 					return jellyfinapp.SettingsPage(jellyfin.Get(), shell.Get())
 				},
+			},
+			{
+				Key:  "features.webapp",
+				Page: func() sharedshell.View { return webapp.Get().Page() },
 			},
 		}
 	}, shell.Get().Push)
