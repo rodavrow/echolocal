@@ -21,6 +21,7 @@ import (
 	"github.com/ygelfand/echolocal/internal/feature/recipes"
 	"github.com/ygelfand/echolocal/internal/feature/sendspin"
 	"github.com/ygelfand/echolocal/internal/feature/shell"
+	"github.com/ygelfand/echolocal/internal/feature/streamhub"
 	"github.com/ygelfand/echolocal/internal/feature/twitch"
 	"github.com/ygelfand/echolocal/internal/feature/webapp"
 )
@@ -65,6 +66,10 @@ func featuresPage() *sharedshell.Page {
 				Page: func() sharedshell.View {
 					return jellyfinapp.SettingsPage(jellyfin.Get(), shell.Get())
 				},
+			},
+			{
+				Key:  "features.streamhub",
+				Page: func() sharedshell.View { return streamhub.App().Page() },
 			},
 			{
 				Key:  "features.webapp",
