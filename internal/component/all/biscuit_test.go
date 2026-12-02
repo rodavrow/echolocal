@@ -16,6 +16,7 @@ var registered = []string{
 	"alerts_timer",
 	"artist",
 	"assistants_animate_announcements",
+	"assistants_avatar_announcements",
 	"assistants_gemini",
 	"assistants_pryon",
 	"assistants_pryon_stop",

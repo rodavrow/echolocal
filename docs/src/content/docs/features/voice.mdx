@@ -220,8 +220,13 @@ announcement.
   if the avatar's picture stalls. The photo screen, music and other apps do not hide the avatar.
 - If the avatar is not connected, does not take the reply, or makes no sound within a few
   seconds, the Show speaks the reply itself. A reply is never lost to the avatar.
-- Announcements go through the avatar only while **Animate announcements** is on, and the chime
-  before an announcement plays on the Show. A media player announcement (`tts.speak` or
+- Announcements go through the avatar only while both **Animate announcements** and
+  **Avatar for announcements** are on; the chime before an announcement plays on the Show.
+  **Avatar for announcements** is off by default: announcements then play on the Show's
+  speaker with the assistant's usual look, without opening the avatar's video, and an avatar
+  that is always connected stays connected. A conversation an announcement starts uses the
+  avatar as usual. Switch it under **Settings → Voice assistants** or with
+  `switch.<device>_avatar_for_announcements`. A media player announcement (`tts.speak` or
   `announce: true`) always plays on the Show with the usual look.
 - The Show reaches LiveTalking directly: it needs TCP to the server's port (8010 by default)
   and UDP both ways for the video. If the Show is on another network or VLAN, allow both, or
