@@ -65,9 +65,9 @@ func TestEachAssistantHasItsAvatarEntitiesOnItsOwnDevice(t *testing.T) {
 	}
 }
 
-// Voice Assistant Manager finds the switch by this name on the device that carries the
+// Voice Assistant Manager finds the switches by these names on the device that carries the
 // satellite, which is the main one.
-func TestTheShowItselfHasTheAvatarHoldSwitch(t *testing.T) {
+func TestTheShowItselfHasTheAvatarHoldAndFillSwitches(t *testing.T) {
 	a := &Avatar{sharedavatar.New(sharedavatar.Options{
 		Slots:    wakeword.Slots,
 		DeviceID: component.AssistantDevice,
@@ -80,8 +80,9 @@ func TestTheShowItselfHasTheAvatarHoldSwitch(t *testing.T) {
 		}
 	}
 
-	if !slices.Equal(onShow, []string{"Avatar hold"}) {
-		t.Errorf("the Show itself has %v, want only Avatar hold", onShow)
+	want := []string{"Avatar hold", "Avatar fill screen"}
+	if !slices.Equal(onShow, want) {
+		t.Errorf("the Show itself has %v, want %v", onShow, want)
 	}
 }
 
