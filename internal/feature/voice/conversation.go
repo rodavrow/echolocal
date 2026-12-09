@@ -5,7 +5,6 @@ import (
 	"time"
 
 	"github.com/ygelfand/libcountertop/pkg/assistant/turn"
-	"github.com/ygelfand/libcountertop/pkg/audio/sound"
 	sharedwake "github.com/ygelfand/libcountertop/pkg/inference/wake"
 	"github.com/ygelfand/libcountertop/pkg/inference/wakeslots"
 
@@ -33,7 +32,7 @@ type voiceSpeaker struct{ *speaker.Player }
 func (s voiceSpeaker) Drain() { s.Lane(config.StreamVoice).Drain() }
 
 // QueuedFor is how long voice queued now waits before it sounds; Queued counts the whole bus.
-func (s voiceSpeaker) QueuedFor() time.Duration { return s.Lane(config.StreamVoice).QueuedFor() }
+func (s voiceSpeaker) QueuedFor() time.Duration { return s.Lane(config.StreamVoice).Lead() }
 
 type voiceSound struct{ *speaker.Driver }
 
@@ -52,16 +51,16 @@ func (s voiceSound) Duck() func() { return s.Backgrounds().Duck() }
 
 func dependencies() turn.Dependencies {
 	return turn.Dependencies{
-		Source:       mic.Get(),
-		Speaker:      voiceSpeaker{speaker.Get()},
-		Sound:        voiceSound{speaker.Sound()},
-		Player:       media.Get(),
-		Log:          activity.Get(),
-		Recorder:     recording.Get(),
-		Models:       func() []sharedwake.Model { return wake.Lib().Ours() },
-		HardwareTail: sound.HardwareTail,
-		Failure:      feedback.Failure,
-		Cancelled:    feedback.Cancelled,
+		Source:    mic.Get(),
+		Speaker:   voiceSpeaker{speaker.Get()},
+		Sound:     voiceSound{speaker.Sound()},
+		Player:    media.Get(),
+		Log:       activity.Get(),
+		Recorder:  recording.Get(),
+		Models:    func() []sharedwake.Model { return wake.Lib().Ours() },
+		Latency:   speaker.Get().Latency,
+		Failure:   feedback.Failure,
+		Cancelled: feedback.Cancelled,
 		Words: turn.Words{
 			Settings: config.WakeSection,
 			Speaker:  speaker.Sound(),

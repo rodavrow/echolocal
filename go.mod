@@ -10,8 +10,8 @@ require (
 	github.com/go-gui-org/go-gui v0.100.0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
-	github.com/ygelfand/go-esphome-device v0.0.23
-	github.com/ygelfand/libcountertop v0.1.1-0.20261206222449-c3e5d509b85a
+	github.com/ygelfand/go-esphome-device v0.0.24
+	github.com/ygelfand/libcountertop v0.1.1-0.20261208182750-61a2eb9aba8b
 	github.com/zserge/microwakeword v0.0.0-20260330234603-bfaf3840114e
 )
 
@@ -139,4 +139,4 @@ require (
 	rsc.io/qr v0.2.0 // indirect
 )
 
-replace github.com/ygelfand/libcountertop => github.com/rodavrow/libcountertop v0.0.0-20261207174654-5534f17dcea4
+replace github.com/ygelfand/libcountertop => github.com/rodavrow/libcountertop v0.0.0-20261209063540-13fb9e4634c6

@@ -30,10 +30,8 @@ var screenOnly = []string{
 	"github.com/ygelfand/echolocal/internal/feature/assistant",
 	"github.com/ygelfand/libcountertop/pkg/assistant/avatar",
 	"github.com/ygelfand/echolocal/internal/feature/homecontrol",
-	"github.com/ygelfand/echolocal/internal/feature/a2dp",
 	"github.com/ygelfand/echolocal/internal/feature/drm",
 	"github.com/ygelfand/echolocal/internal/feature/weather",
-	"github.com/ygelfand/libcountertop/pkg/bluetooth",
 	"github.com/ygelfand/libcountertop/pkg/display/videopage",
 	"github.com/ygelfand/libcountertop/pkg/display/screens",
 	"github.com/ygelfand/libcountertop/pkg/display/gogui",
@@ -45,6 +43,12 @@ var castAudio = []string{
 	"github.com/ygelfand/echolocal/internal/feature/playout",
 	"github.com/ygelfand/libcountertop/pkg/media/cast",
 	"github.com/ygelfand/libcountertop/pkg/media/playout",
+}
+
+var bluetoothAudio = []string{
+	"github.com/ygelfand/echolocal/internal/feature/a2dp",
+	"github.com/ygelfand/libcountertop/pkg/bluetooth",
+	"github.com/ygelfand/libcountertop/pkg/bluetooth/a2dp",
 }
 
 var youtubeLounge = []string{
@@ -136,7 +140,7 @@ func TestBiscuitLinksNoShowFeatures(t *testing.T) {
 				t.Errorf("%q links Show package %s", tag, pkg)
 			}
 		}
-		for _, pkg := range slices.Concat(castAudio, dotCast, youtubeLounge) {
+		for _, pkg := range slices.Concat(castAudio, dotCast, youtubeLounge, bluetoothAudio) {
 			if !slices.Contains(deps, pkg) {
 				t.Errorf("%q does not link %s", tag, pkg)
 			}
@@ -167,7 +171,7 @@ func showTree(pkg string) bool {
 func TestShowsLinkCastAndCamera(t *testing.T) {
 	for _, tag := range []string{"board_checkers", "board_cronos", "board_crown"} {
 		deps := echodDeps(t, tag)
-		for _, pkg := range slices.Concat(castAudio, castOnly, cameraOnly, youtubeLounge) {
+		for _, pkg := range slices.Concat(castAudio, castOnly, cameraOnly, youtubeLounge, bluetoothAudio) {
 			if !slices.Contains(deps, pkg) {
 				t.Errorf("%s does not link %s", tag, pkg)
 			}

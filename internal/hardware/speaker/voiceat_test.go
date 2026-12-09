@@ -40,18 +40,18 @@ func TestVoiceInMoreChannelsIsRefused(t *testing.T) {
 
 func TestAVoiceLaneTimesOnlyItsOwnQueue(t *testing.T) {
 	p := newTestPlayer()
-	p.bus.Push(config.StreamVoice, make([]int16, Rate/10*Channels))
-	p.bus.Push(config.StreamMedia, make([]int16, Rate*Channels))
+	p.engine.Push(config.StreamVoice, make([]int16, Rate/10*Channels))
+	p.engine.Push(config.StreamMedia, make([]int16, Rate*Channels))
 
-	got := p.Lane(config.StreamVoice).QueuedFor()
+	got := p.Lane(config.StreamVoice).Lead()
 
 	if want := 100 * time.Millisecond; got != want {
-		t.Errorf("QueuedFor = %v, want %v", got, want)
+		t.Errorf("Lead = %v, want %v", got, want)
 	}
 }
 
 func TestAnEmptyLaneWaitsForNothing(t *testing.T) {
-	if got := newTestPlayer().Lane(config.StreamVoice).QueuedFor(); got != 0 {
-		t.Errorf("QueuedFor = %v, want 0", got)
+	if got := newTestPlayer().Lane(config.StreamVoice).Lead(); got != 0 {
+		t.Errorf("Lead = %v, want 0", got)
 	}
 }
