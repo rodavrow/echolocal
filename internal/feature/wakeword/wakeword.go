@@ -64,9 +64,7 @@ func Get() *WakeWord {
 		if component.Board().Has(board.Ring) {
 			component.Settings.Add(shared.ring())
 		}
-		tones.Get().Changed.Listen(func(struct{}) {
-			shared.Refresh(config.Get().Wake.Slots(Slots))
-		})
+		tones.Get().Changed.Listen(func(struct{}) { shared.Publish() })
 	})
 	return shared
 }
@@ -135,5 +133,8 @@ func (w *WakeWord) Restore(c config.Config) {
 			func(v string) error { return config.Set().Wake(i).ReplyingEffect(v) })
 	}
 }
+
+// Publish sends the saved wake word settings to Home Assistant's entities.
+func (w *WakeWord) Publish() { w.Refresh(config.Get().Wake.Slots(Slots)) }
 
 func Threshold(slot int) float64 { return config.Get().Wake.Slot(slot).Threshold }
