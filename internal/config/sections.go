@@ -50,7 +50,6 @@ var (
 
 	YouTubeAccountsSection = sections.YouTubeAccounts
 	PlexSection            = sections.Plex
-	WebAppSection          = sections.WebApp
 	JellyfinSection        = sections.Jellyfin
 	TwitchSection          = sections.Twitch
 	StreamHubSection       = sections.StreamHub

@@ -25,7 +25,6 @@ import (
 	"github.com/ygelfand/echolocal/internal/feature/shell"
 	"github.com/ygelfand/echolocal/internal/feature/streamhub"
 	"github.com/ygelfand/echolocal/internal/feature/twitch"
-	"github.com/ygelfand/echolocal/internal/feature/webapp"
 )
 
 func featuresPage() *sharedshell.Page {
@@ -84,10 +83,6 @@ func featuresPage() *sharedshell.Page {
 			{
 				Key:  "features.streamhub",
 				Page: func() sharedshell.View { return streamhub.App().Page() },
-			},
-			{
-				Key:  "features.webapp",
-				Page: func() sharedshell.View { return webapp.Get().Page() },
 			},
 			{
 				Key:  "features.iptv",
