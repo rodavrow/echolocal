@@ -26,6 +26,7 @@ import (
 	"github.com/ygelfand/echolocal/internal/feature/dhcp"
 	"github.com/ygelfand/echolocal/internal/feature/message"
 	networkpolicy "github.com/ygelfand/echolocal/internal/feature/network"
+	"github.com/ygelfand/echolocal/internal/feature/timesync"
 	"github.com/ygelfand/echolocal/internal/hardware/display"
 	"github.com/ygelfand/echolocal/internal/layout"
 	"github.com/ygelfand/echolocal/internal/ui"
@@ -76,8 +77,9 @@ var host = sync.OnceValue(func() *engine.Host {
 			t := pictures()()
 			return t.Width, t.Height
 		},
-		Tuning: Tuning(),
-		Quiet:  quiet,
+		WatchZone: timesync.Get().WatchZone,
+		Tuning:    Tuning(),
+		Quiet:     quiet,
 	})
 	follow := restartOnChange(quiet(), h.Restart)
 	networkpolicy.Get().Changed.Listen(func(n schema.Network) { follow(n.Internet.Quiet()) })

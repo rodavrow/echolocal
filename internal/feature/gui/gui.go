@@ -162,6 +162,7 @@ var Get = sync.OnceValue(func() *screens.App {
 		extendCalendar,
 		extendCalls,
 		extendCameras,
+		extendIPTV,
 		extendJellyfin,
 		extendLock,
 		extendMirror,
